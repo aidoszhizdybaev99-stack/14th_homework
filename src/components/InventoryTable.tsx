@@ -1,13 +1,8 @@
 import { useState } from 'react'
 import { StatusBadge } from '@/components/StatusBadge'
 import { Button } from '@/components/ui/button'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
+import { FilterButton } from '@/components/FilterButton'
+import { Panel } from '@/components/Panel'
 import { Input } from '@/components/ui/input'
 import {
   Select,
@@ -28,9 +23,18 @@ import { daysSince, number, price } from '@/lib/format'
 import { STATUS_LABELS, type Car, type CarStatus } from '../../shared/inventory'
 
 const SORTS = {
-  bay: { label: 'По месту', compare: (a: Car, b: Car) => a.bay.localeCompare(b.bay) },
-  expensive: { label: 'Сначала дорогие', compare: (a: Car, b: Car) => b.price - a.price },
-  cheap: { label: 'Сначала дешёвые', compare: (a: Car, b: Car) => a.price - b.price },
+  bay: {
+    label: 'По месту',
+    compare: (a: Car, b: Car) => a.bay.localeCompare(b.bay),
+  },
+  expensive: {
+    label: 'Сначала дорогие',
+    compare: (a: Car, b: Car) => b.price - a.price,
+  },
+  cheap: {
+    label: 'Сначала дешёвые',
+    compare: (a: Car, b: Car) => a.price - b.price,
+  },
   oldest: {
     label: 'Дольше на складе',
     compare: (a: Car, b: Car) => a.receivedAt.localeCompare(b.receivedAt),
@@ -49,10 +53,10 @@ const ACTIONS: Record<CarStatus, { status: CarStatus; label: string }[]> = {
   sold: [{ status: 'available', label: 'Вернуть' }],
 }
 
-const FILTERS = [
-  ['all', 'Все'],
-  ...Object.entries(STATUS_LABELS),
-] as [CarStatus | 'all', string][]
+const FILTERS = [['all', 'Все'], ...Object.entries(STATUS_LABELS)] as [
+  CarStatus | 'all',
+  string,
+][]
 
 type Props = {
   cars: Car[]
@@ -74,14 +78,11 @@ export function InventoryTable({ cars, savingId, onStatusChange }: Props) {
     .sort(SORTS[sort].compare)
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Автомобили</CardTitle>
-        <CardDescription>
-          Показано {rows.length} из {cars.length}
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-3">
+    <Panel
+      title="Автомобили"
+      description={`Показано ${rows.length} из ${cars.length}`}
+    >
+      <div className="space-y-3">
         <div className="flex flex-wrap items-center gap-2">
           <Input
             className="w-full sm:w-56"
@@ -90,17 +91,19 @@ export function InventoryTable({ cars, savingId, onStatusChange }: Props) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
-          <div className="flex flex-wrap gap-1" role="group" aria-label="Статус">
+          <div
+            className="flex flex-wrap gap-1"
+            role="group"
+            aria-label="Статус"
+          >
             {FILTERS.map(([value, label]) => (
-              <Button
+              <FilterButton
                 key={value}
-                size="sm"
-                variant={filter === value ? 'default' : 'outline'}
-                aria-pressed={filter === value}
+                active={filter === value}
                 onClick={() => setFilter(value)}
               >
                 {label}
-              </Button>
+              </FilterButton>
             ))}
           </div>
           <Select
@@ -192,7 +195,7 @@ export function InventoryTable({ cars, savingId, onStatusChange }: Props) {
             )}
           </TableBody>
         </Table>
-      </CardContent>
-    </Card>
+      </div>
+    </Panel>
   )
 }

@@ -1,5 +1,7 @@
 import { BrandChart } from '@/components/BrandChart'
+import { Header } from '@/components/Header'
 import { InventoryTable } from '@/components/InventoryTable'
+import { Layout } from '@/components/Layout'
 import { StatCards } from '@/components/StatCards'
 import { WarehouseMap } from '@/components/WarehouseMap'
 import { useInventory } from '@/hooks/useInventory'
@@ -8,11 +10,8 @@ export default function App() {
   const { cars, error, savingId, setStatus } = useInventory()
 
   return (
-    <main className="mx-auto flex min-h-svh max-w-6xl flex-col gap-4 p-4 sm:p-6">
-      <header className="flex flex-wrap items-baseline justify-between gap-2">
-        <h1 className="text-2xl font-semibold">
-          <span className="text-primary">Rare.Garage</span> · Склад
-        </h1>
+    <Layout>
+      <Header>
         <a
           className="text-muted-foreground underline-offset-4 hover:underline"
           href="https://13th-homework.aidoszhizdybaev99.workers.dev/"
@@ -21,7 +20,7 @@ export default function App() {
         >
           Открыть витрину
         </a>
-      </header>
+      </Header>
 
       {error && (
         <p role="alert" className="text-destructive">
@@ -61,6 +60,6 @@ export default function App() {
       ) : (
         !error && <p className="text-muted-foreground">Загрузка…</p>
       )}
-    </main>
+    </Layout>
   )
 }

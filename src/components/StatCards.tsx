@@ -1,4 +1,4 @@
-import { Card, CardContent } from '@/components/ui/card'
+import { StatCard } from '@/components/StatCard'
 import { daysSince, price } from '@/lib/format'
 import { BAYS, type Car } from '../../shared/inventory'
 
@@ -15,36 +15,26 @@ export function StatCards({ cars }: { cars: Car[] }) {
       )
     : 0
 
-  const stats = [
-    {
-      label: 'Машин на складе',
-      value: stock.length,
-      note: `занято ${stock.length} из ${BAYS.length} мест`,
-    },
-    {
-      label: 'Стоимость остатков',
-      value: price.format(sum(stock)),
-      note: `в среднем ${averageDays} дн. на складе`,
-    },
-    {
-      label: 'В резерве',
-      value: reserved.length,
-      note: price.format(sum(reserved)),
-    },
-    { label: 'Продано', value: sold.length, note: price.format(sum(sold)) },
-  ]
-
   return (
     <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-      {stats.map(({ label, value, note }) => (
-        <Card key={label} size="sm">
-          <CardContent>
-            <p className="text-muted-foreground">{label}</p>
-            <p className="text-2xl font-semibold">{value}</p>
-            <p className="text-xs text-muted-foreground">{note}</p>
-          </CardContent>
-        </Card>
-      ))}
+      <StatCard
+        label="Машин на складе"
+        note={`занято ${stock.length} из ${BAYS.length} мест`}
+      >
+        {stock.length}
+      </StatCard>
+      <StatCard
+        label="Стоимость остатков"
+        note={`в среднем ${averageDays} дн. на складе`}
+      >
+        {price.format(sum(stock))}
+      </StatCard>
+      <StatCard label="В резерве" note={price.format(sum(reserved))}>
+        {reserved.length}
+      </StatCard>
+      <StatCard label="Продано" note={price.format(sum(sold))}>
+        {sold.length}
+      </StatCard>
     </section>
   )
 }
