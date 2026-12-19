@@ -20,6 +20,38 @@ Vite + React + shadcn/ui, API на Cloudflare Worker, статусы храня�
 | `npm run deploy`  | деплой в Cloudflare (сначала `npx cf auth login`) |
 | `npm run lint`    | oxlint                                            |
 
+## Дерево компонентов
+
+```text
+App                              данные из useInventory()
+└─ Layout                        children
+   ├─ Header                     children
+   │  └─ ссылка «Открыть витрину»
+   ├─ StatCards
+   │  └─ StatCard ×4             children
+   ├─ BrandChart
+   │  └─ Panel                   children
+   │     └─ столбцы по маркам
+   ├─ WarehouseMap
+   │  └─ Panel                   children
+   │     └─ BayCell ×8           children
+   │        └─ StatusBadge или «свободно»
+   ├─ InventoryTable
+   │  └─ Panel                   children
+   │     ├─ Input                поиск
+   │     ├─ FilterButton ×4      children
+   │     ├─ Select               сортировка
+   │     └─ Table
+   │        ├─ StatusBadge       в каждой строке
+   │        └─ Button            действия со статусом
+   └─ footer                     авторы фото
+```
+
+Пометка `children` — компонент получает содержимое через `children`.
+`Input`, `Select`, `Table`, `Button`, а также `Card` внутри `Panel` и `StatCard` и
+`Badge` внутри `StatusBadge` — компоненты shadcn/ui из `src/components/ui/`.
+Пока данные загружаются, вместо блоков под `Header` показывается «Загрузка…».
+
 ## API
 
 - `GET /api/inventory` — список автомобилей
