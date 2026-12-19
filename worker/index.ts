@@ -18,6 +18,13 @@ export default {
     if (pathname === '/api/inventory' && request.method === 'GET') {
       return Response.json(
         await Promise.all(CARS.map((car) => withStatus(env, car))),
+        {
+          // Список читает витрина с другого домена. PATCH сюда не входит.
+          headers: {
+            'Access-Control-Allow-Origin': '*',
+            'Cache-Control': 'no-store',
+          },
+        },
       )
     }
 
