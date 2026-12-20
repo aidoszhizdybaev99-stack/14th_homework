@@ -2,6 +2,8 @@ import { BrandChart } from '@/components/BrandChart'
 import { Header } from '@/components/Header'
 import { InventoryTable } from '@/components/InventoryTable'
 import { Layout } from '@/components/Layout'
+import { Panel } from '@/components/Panel'
+import { ProductRow } from '@/components/ProductRow'
 import { StatCards } from '@/components/StatCards'
 import { WarehouseMap } from '@/components/WarehouseMap'
 import { useInventory } from '@/hooks/useInventory'
@@ -35,6 +37,18 @@ export default function App() {
             <BrandChart cars={cars} />
             <WarehouseMap cars={cars} />
           </div>
+          <Panel title="Товары">
+            <ul className="divide-y">
+              {cars.map((car) => (
+                <ProductRow
+                  key={car.id}
+                  name={car.model}
+                  category={car.brand}
+                  initialStock={car.status === 'sold' ? 0 : 1}
+                />
+              ))}
+            </ul>
+          </Panel>
           <InventoryTable
             cars={cars}
             savingId={savingId}

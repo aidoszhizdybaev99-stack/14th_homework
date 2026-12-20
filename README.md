@@ -36,6 +36,9 @@ App                              данные из useInventory()
    │  └─ Panel                   children
    │     └─ BayCell ×8           children
    │        └─ StatusBadge или «свободно»
+   ├─ Panel «Товары»             children
+   │  └─ ProductRow ×7           название, категория, остаток, − и +
+   │     └─ Button ×2
    ├─ InventoryTable
    │  └─ Panel                   children
    │     ├─ Input                поиск
