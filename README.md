@@ -23,7 +23,7 @@ Vite + React + shadcn/ui, API на Cloudflare Worker, статусы храня�
 ## Дерево компонентов
 
 ```text
-App                              данные из useInventory()
+App                              данные из useInventory(), минимальный остаток
 └─ Layout                        children
    ├─ Header                     children
    │  └─ ссылка «Открыть витрину»
@@ -37,6 +37,7 @@ App                              данные из useInventory()
    │     └─ BayCell ×8           children
    │        └─ StatusBadge или «свободно»
    ├─ Panel «Товары»             children
+   │  ├─ Input                поле «Минимальный остаток»
    │  └─ ProductRow ×7           название, категория, остаток, − и +
    │     ├─ Badge «мало»         если остаток меньше минимума
    │     └─ Button ×2
@@ -51,6 +52,7 @@ App                              данные из useInventory()
    └─ footer                     авторы фото
 ```
 
+Каждую `Panel` можно свернуть: она сама хранит это в `useState`.
 Пометка `children` — компонент получает содержимое через `children`.
 `Input`, `Select`, `Table`, `Button`, а также `Card` внутри `Panel` и `StatCard` и
 `Badge` внутри `StatusBadge` — компоненты shadcn/ui из `src/components/ui/`.
