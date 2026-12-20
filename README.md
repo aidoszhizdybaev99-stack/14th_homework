@@ -38,6 +38,7 @@ App                              данные из useInventory()
    │        └─ StatusBadge или «свободно»
    ├─ Panel «Товары»             children
    │  └─ ProductRow ×7           название, категория, остаток, − и +
+   │     ├─ Badge «мало»         если остаток меньше минимума
    │     └─ Button ×2
    ├─ InventoryTable
    │  └─ Panel                   children

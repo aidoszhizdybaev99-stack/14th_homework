@@ -8,6 +8,9 @@ import { StatCards } from '@/components/StatCards'
 import { WarehouseMap } from '@/components/WarehouseMap'
 import { useInventory } from '@/hooks/useInventory'
 
+// Если остаток меньше, у товара появляется значок «мало»
+const MIN_STOCK = 1
+
 export default function App() {
   const { cars, error, savingId, setStatus } = useInventory()
 
@@ -39,14 +42,19 @@ export default function App() {
           </div>
           <Panel title="Товары">
             <ul className="divide-y">
-              {cars.map((car) => (
-                <ProductRow
-                  key={car.id}
-                  name={car.model}
-                  category={car.brand}
-                  initialStock={car.status === 'sold' ? 0 : 1}
-                />
-              ))}
+              {cars.map((car) => {
+                const stock = car.status === 'sold' ? 0 : 1
+                return (
+                  <ProductRow
+                    // новый key после продажи или возврата сбрасывает остаток
+                    key={`${car.id}-${stock}`}
+                    name={car.model}
+                    category={car.brand}
+                    initialStock={stock}
+                    minStock={MIN_STOCK}
+                  />
+                )
+              })}
             </ul>
           </Panel>
           <InventoryTable
